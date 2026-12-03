@@ -1,13 +1,141 @@
-
-<!DOCTYPE html>
+<!doctype html>
 <html lang="fa" dir="rtl">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>FREE STYLE SENS</title>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#090909">
+  <meta name="description" content="ساخت هوشمند تنظیمات حساسیت و HUD اختصاصی برای Free Fire و Free Fire MAX بر اساس مدل گوشی و سبک بازی.">
+  <meta name="keywords" content="Free Fire Sensitivity, فری فایر, سنس فری فایر, HUD, تنظیمات هدشات">
+  <meta property="og:title" content="FREE STYLE SENS | تنظیمات اختصاصی فری فایر">
+  <meta property="og:description" content="تنظیمات حساسیت و HUD پیشنهادی خودت را رایگان بساز.">
+  <title>FREE STYLE SENS | ساخت سنس اختصاصی فری فایر</title>
+  <style>
+    :root{--bg:#080808;--panel:#111;--panel2:#171717;--red:#ff2638;--red2:#a90018;--white:#f5f5f5;--muted:#a5a5a5;--line:#292929;--green:#57e39a}
+    *{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:radial-gradient(ellipse at 50% -20%,#3b0710 0,transparent 42%),var(--bg);color:var(--white);font-family:Tahoma,Arial,sans-serif;line-height:1.75}
+    button,input,select{font:inherit}button{cursor:pointer}.wrap{width:min(1080px,92%);margin:auto}
+    header{position:sticky;top:0;z-index:10;background:#090909eF;border-bottom:1px solid #351018;backdrop-filter:blur(12px)}
+    .nav{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:13px 0}.brand{font-weight:900;letter-spacing:1px;font-size:clamp(17px,3vw,23px)}.brand b{color:var(--red);text-shadow:0 0 15px #ff263877}
+    .nav-actions{display:flex;gap:8px}.ghost,.lang{border:1px solid #383838;background:#151515;color:white;padding:8px 12px;border-radius:10px}
+    .hero{text-align:center;padding:56px 0 35px}.tag{display:inline-block;color:#ff8790;border:1px solid #7d1825;background:#2a0a10;padding:4px 13px;border-radius:99px;font-size:12px}
+    h1{font-size:clamp(32px,7vw,58px);line-height:1.2;margin:16px 0 10px;font-weight:1000}.glow{color:var(--red);text-shadow:0 0 24px #ff263866}.hero p{color:var(--muted);max-width:650px;margin:0 auto 22px}
+    .primary{border:0;background:linear-gradient(135deg,#ff3345,#b5001c);color:white;font-weight:900;padding:13px 22px;border-radius:12px;box-shadow:0 8px 28px #ff263833;transition:.2s}.primary:hover{transform:translateY(-2px);filter:brightness(1.12)}
+    .section-title{font-size:22px;margin:24px 0 14px}.card{background:linear-gradient(145deg,#151515,#0e0e0e);border:1px solid var(--line);border-radius:18px;padding:22px;box-shadow:0 12px 35px #0005}
+    .form-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:15px}.field label{display:block;color:#ddd;font-size:14px;margin-bottom:7px}.field input,.field select{width:100%;background:#090909;border:1px solid #333;color:#fff;padding:12px;border-radius:10px;outline:none}.field input:focus,.field select:focus{border-color:var(--red);box-shadow:0 0 0 3px #ff26381c}
+    .wide{grid-column:1/-1}.hint{font-size:12px;color:var(--muted);margin-top:5px}.actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:18px}.secondary{border:1px solid #444;background:#1a1a1a;color:#fff;padding:12px 17px;border-radius:11px}
+    #results{display:none;margin-top:24px;animation:rise .35s ease}@keyframes rise{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:none}}
+    .result-head{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap}.result-head h2{margin:0}.status{font-size:12px;color:var(--green)}
+    .sens-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin:18px 0}.sens{background:#090909;border:1px solid #292929;border-radius:13px;padding:13px;text-align:center}.sens span{display:block;color:var(--muted);font-size:12px}.sens strong{font-size:27px;color:var(--red);line-height:1.4}
+    .hud-layout{display:grid;grid-template-columns:1fr 1fr;gap:18px;margin-top:16px}.hud-visual{min-height:230px;border:1px solid #333;border-radius:15px;background:linear-gradient(135deg,#161616,#080808);position:relative;overflow:hidden;display:flex;align-items:center;justify-content:center}
+    .phone{width:150px;height:205px;border:3px solid #777;border-radius:18px;background:linear-gradient(160deg,#292929,#111);position:relative;box-shadow:0 0 22px #ff26381c}.phone:before{content:"";position:absolute;inset:15px 8px;background:linear-gradient(135deg,#252525,#111);border-radius:9px}
+    .btnhud{position:absolute;z-index:1;border:1px solid #ff6470;background:#ff263844;border-radius:50%;display:grid;place-items:center;color:white;font-size:10px}.fire{width:48px;height:48px;right:13px;bottom:30px}.scope{width:30px;height:30px;right:64px;bottom:47px}.jump{width:29px;height:29px;left:15px;bottom:30px}.move{width:52px;height:52px;left:9px;top:65px;border:1px solid #888;background:#ffffff16}
+    .hud-info h3{margin:0 0 8px}.hud-info ul{padding-right:20px;margin:0;color:#ccc}.hud-info li{margin:5px 0}.note{font-size:12px;color:var(--muted);margin-top:14px}
+    .disclaimer{border-right:3px solid var(--red);padding:10px 13px;background:#1a0b0e;color:#ccc;border-radius:8px;font-size:12px;margin-top:16px}
+    footer{text-align:center;color:#888;padding:35px 0 24px;margin-top:35px;border-top:1px solid #222}footer a{color:#ff6672;text-decoration:none}footer strong{color:#fff}
+    .toast{position:fixed;bottom:20px;left:50%;transform:translateX(-50%);background:#202020;border:1px solid #555;padding:10px 16px;border-radius:10px;display:none;z-index:30}
+    @media(max-width:650px){.hero{padding:40px 0 25px}.card{padding:16px}.form-grid{grid-template-columns:1fr}.wide{grid-column:auto}.sens-grid{grid-template-columns:repeat(2,1fr)}.hud-layout{grid-template-columns:1fr}.nav{padding:10px 0}.brand{font-size:16px}}
+  </style>
 </head>
 <body>
-  <h1>FREE STYLE SENS</h1>
-  <p>سایت با موفقیت روی GitHub Pages اجرا شد!</p>
+<header><div class="wrap nav"><div class="brand">FREE <b>STYLE</b> SENS</div><div class="nav-actions"><button class="lang" id="langBtn" type="button">English</button></div></div></header>
+<main class="wrap">
+  <section class="hero">
+    <span class="tag" data-fa="ابزار رایگان تنظیمات فری فایر" data-en="FREE FIRE SETTINGS TOOL">ابزار رایگان تنظیمات فری فایر</span>
+    <h1>FREE STYLE <span class="glow">SENS</span></h1>
+    <p data-fa="با وارد کردن مشخصات گوشی و سبک بازی‌ات، یک پیشنهاد اختصاصی برای حساسیت و چیدمان HUD دریافت کن." data-en="Enter your device details and play style to get a personalized sensitivity and HUD suggestion.">با وارد کردن مشخصات گوشی و سبک بازی‌ات، یک پیشنهاد اختصاصی برای حساسیت و چیدمان HUD دریافت کن.</p>
+    <a href="#builder"><button class="primary" data-fa="ساخت تنظیمات من" data-en="BUILD MY SETTINGS">ساخت تنظیمات من</button></a>
+  </section>
+
+  <section id="builder" class="card">
+    <h2 class="section-title" data-fa="🎮 مشخصات بازیکن" data-en="🎮 Player details">🎮 مشخصات بازیکن</h2>
+    <form id="sensForm">
+      <div class="form-grid">
+        <div class="field"><label for="device" data-fa="مدل گوشی" data-en="Phone model">مدل گوشی</label><input id="device" required maxlength="60" placeholder="مثلاً Samsung A35"></div>
+        <div class="field"><label for="ram" data-fa="حافظه RAM" data-en="RAM">حافظه RAM</label><select id="ram"><option value="2">2 GB</option><option value="3">3 GB</option><option value="4" selected>4 GB</option><option value="6">6 GB</option><option value="8">8 GB</option><option value="12">12 GB</option><option value="16">16 GB</option></select></div>
+        <div class="field"><label for="fingers" data-fa="تعداد انگشت‌ها" data-en="Fingers">تعداد انگشت‌ها</label><select id="fingers"><option value="2">2</option><option value="3">3</option><option value="4" selected>4</option><option value="5">5</option><option value="6">6</option></select></div>
+        <div class="field"><label for="style" data-fa="سبک بازی" data-en="Play style">سبک بازی</label><select id="style"><option value="rush" data-fa="هجومی" data-en="Aggressive">هجومی</option><option value="mix" selected data-fa="ترکیبی" data-en="Balanced">ترکیبی</option><option value="def" data-fa="دفاعی" data-en="Defensive">دفاعی</option></select></div>
+        <div class="field"><label for="drag" data-fa="میزان کشیدن دکمه شلیک به بالا" data-en="Fire button upward drag">میزان کشیدن دکمه شلیک به بالا</label><select id="drag"><option value="low" data-fa="کم" data-en="Low">کم</option><option value="mid" selected data-fa="متوسط" data-en="Medium">متوسط</option><option value="high" data-fa="زیاد" data-en="High">زیاد</option></select><div class="hint" data-fa="میزان حرکت انگشت هنگام کشیدن برای هدشات" data-en="How far you usually swipe while aiming for headshots">میزان حرکت انگشت هنگام کشیدن برای هدشات</div></div>
+        <div class="field"><label for="game" data-fa="نسخه بازی" data-en="Game version">نسخه بازی</label><select id="game"><option>Free Fire</option><option>Free Fire MAX</option></select></div>
+      </div>
+      <div class="actions"><button class="primary" type="submit" data-fa="⚡ ساخت تنظیمات" data-en="⚡ Generate settings">⚡ ساخت تنظیمات</button><button class="secondary" type="reset" data-fa="پاک کردن فرم" data-en="Reset form">پاک کردن فرم</button></div>
+    </form>
+  </section>
+
+  <section id="results" class="card" aria-live="polite">
+    <div class="result-head"><h2 data-fa="🔥 تنظیمات پیشنهادی تو" data-en="🔥 Your suggested settings">🔥 تنظیمات پیشنهادی تو</h2><span class="status" data-fa="● ساخته شد" data-en="● Generated">● ساخته شد</span></div>
+    <p id="deviceSummary" class="hint"></p>
+    <div class="sens-grid" id="sensGrid"></div>
+    <div class="hud-layout">
+      <div class="hud-visual" aria-label="HUD layout preview"><div class="phone"><span class="btnhud move">MOVE</span><span class="btnhud fire">FIRE</span><span class="btnhud scope">SCOPE</span><span class="btnhud jump">JUMP</span></div></div>
+      <div class="hud-info"><h3 data-fa="چیدمان پیشنهادی HUD" data-en="Suggested HUD layout">چیدمان پیشنهادی HUD</h3><ul id="hudList"></ul><p class="note" id="hudExtra"></p></div>
+    </div>
+    <div class="disclaimer" data-fa="این اعداد پیشنهاد اولیه و قابل تنظیم هستند؛ نتیجه به نرخ فریم، اندازه صفحه، کنترل شخصی و آپدیت بازی بستگی دارد. بعد از چند مسابقه، هر بار ۳ تا ۵ واحد تغییر بده تا به مقدار مناسب خودت برسی." data-en="These are starting suggestions, not guaranteed headshot settings. Results depend on frame rate, screen size, controls and game updates. Test for a few matches and adjust by 3–5 points at a time.">این اعداد پیشنهاد اولیه و قابل تنظیم هستند؛ نتیجه به نرخ فریم، اندازه صفحه، کنترل شخصی و آپدیت بازی بستگی دارد. بعد از چند مسابقه، هر بار ۳ تا ۵ واحد تغییر بده تا به مقدار مناسب خودت برسی.</div>
+    <div class="actions"><button class="primary" id="copyBtn" type="button" data-fa="📋 کپی تنظیمات" data-en="📋 Copy settings">📋 کپی تنظیمات</button><button class="secondary" id="saveBtn" type="button" data-fa="🖼️ ذخیره تصویر" data-en="🖼️ Save image">🖼️ ذخیره تصویر</button><button class="secondary" id="againBtn" type="button" data-fa="ساخت مجدد" data-en="Generate again">ساخت مجدد</button></div>
+  </section>
+</main>
+<footer><div class="wrap"><div><a href="https://t.me/Senssuport" target="_blank" rel="noopener">پشتیبانی تلگرام</a></div><div>Created by <strong>PURYA</strong></div><small>FREE STYLE SENS · Free Fire sensitivity & HUD helper</small></div></footer>
+<div class="toast" id="toast"></div>
+<script>
+(() => {
+ const $=id=>document.getElementById(id); let current=null, lang='fa';
+ const names={General:['عمومی','General'],'Red Dot':['رد دات','Red Dot'],'2X Scope':['اسکوپ ۲ برابر','2X Scope'],'4X Scope':['اسکوپ ۴ برابر','4X Scope'],'Sniper Scope':['اسکوپ اسنایپر','Sniper Scope'],'Free Look':['دید آزاد','Free Look']};
+ function tr(fa,en){return lang==='fa'?fa:en}
+ function showToast(msg){const t=$('toast');t.textContent=msg;t.style.display='block';setTimeout(()=>t.style.display='none',2200)}
+ function generate(){
+  const ram=+$('ram').value, fingers=+$('fingers').value, style=$('style').value, drag=$('drag').value, game=$('game').value;
+  const base=ram<=3?150:ram<=4?160:ram<=6?170:178;
+  const styleAdj=style==='rush'?8:style==='def'?-7:0, dragAdj=drag==='high'?-8:drag==='low'?7:0, fingerAdj=(fingers-3)*2;
+  const clamp=n=>Math.max(0,Math.min(200,Math.round(n)));
+  const vals=[
+   ['General',clamp(base+styleAdj+dragAdj+fingerAdj)],
+   ['Red Dot',clamp(base+styleAdj+dragAdj+fingerAdj-5)],
+   ['2X Scope',clamp(base-13+styleAdj+dragAdj)],
+   ['4X Scope',clamp(base-25+styleAdj+dragAdj)],
+   ['Sniper Scope',clamp(base-55+(style==='def'?5:0))],
+   ['Free Look',clamp(base-8+fingerAdj)]
+  ];
+  const fireSize=fingers<=2?52:fingers===3?48:fingers===4?45:42;
+  const pos=fingers<=2?tr('پایین سمت راست، نزدیک لبه','Bottom-right, near the edge'):fingers<=4?tr('سمت راست، کمی بالاتر از گوشه','Right side, slightly above the corner'):tr('سمت راست میانی برای دسترسی سریع','Mid-right for quick access');
+  const hud=[
+   tr(`دکمه شلیک: اندازه پیشنهادی ${fireSize}%؛ ${pos}.`,`Fire button: suggested size ${fireSize}%; ${pos}.`),
+   tr(`دکمه نشانه‌گیری را نزدیک دکمه شلیک قرار بده، اما بین آن‌ها فاصله بگذار.`,`Place scope near the fire button, with enough separation.`),
+   tr(`دکمه پرش و نشستن را در سمت راست و در دسترس انگشت شست قرار بده.`,`Keep jump and crouch on the right within thumb reach.`),
+   tr(`جوی‌استیک حرکت را در پایینِ سمت چپ نگه دار.`,`Keep the movement joystick at the lower-left.`)
+  ];
+  if(fingers>=4)hud.push(tr('برای کنترل چهار انگشتی، شلیک را با انگشت اشاره و حرکت را با شست انجام بده.','For 4+ fingers, use an index finger for firing and thumbs for movement.'));
+  if(ram<=4)hud.push(tr('برای روان‌تر شدن بازی، گرافیک Smooth و نرخ فریم پایدار را انتخاب کن.','For smoother play, use Smooth graphics and a stable frame-rate option.'));
+  current={device:$('device').value,ram,fingers,game,vals,hud,fireSize};
+  $('deviceSummary').textContent=tr(`گوشی: ${current.device} | رم: ${ram}GB | ${fingers} انگشتی | ${game}`,`Device: ${current.device} | RAM: ${ram}GB | ${fingers}-finger | ${game}`);
+  $('sensGrid').innerHTML=vals.map(([k,v])=>`<div class="sens"><span>${names[k][lang==='fa'?0:1]}</span><strong>${v}</strong><span>/ 200</span></div>`).join('');
+  $('hudList').innerHTML=hud.map(x=>`<li>${x}</li>`).join('');
+  $('hudExtra').textContent=tr(`اندازه دکمه شلیک: ${fireSize}% · این چیدمان یک الگوی شروع است و می‌توانی آن را در تنظیمات داخل بازی جابه‌جا کنی.`,`Fire button size: ${fireSize}% · This is a starting layout; fine-tune it in the in-game HUD editor.`);
+  $('results').style.display='block';$('results').scrollIntoView({behavior:'smooth',block:'start'});
+ }
+ $('sensForm').addEventListener('submit',e=>{e.preventDefault();generate()});
+ $('againBtn').addEventListener('click',generate);
+ $('copyBtn').addEventListener('click',async()=>{
+  if(!current)return;const txt=`FREE STYLE SENS\n${current.device} | ${current.game} | ${current.fingers}-finger\n${current.vals.map(([k,v])=>`${k}: ${v}`).join('\n')}\nFire button size: ${current.fireSize}%\n${current.hud.join('\n')}`;
+  try{await navigator.clipboard.writeText(txt);showToast(tr('تنظیمات کپی شد!','Settings copied!'))}catch(e){const ta=document.createElement('textarea');ta.value=txt;document.body.appendChild(ta);ta.select();document.execCommand('copy');ta.remove();showToast(tr('تنظیمات کپی شد!','Settings copied!'))}
+ });
+ $('saveBtn').addEventListener('click',()=>{
+  if(!current)return;const c=document.createElement('canvas');c.width=1000;c.height=1150;const x=c.getContext('2d');
+  const grad=x.createLinearGradient(0,0,1000,1150);grad.addColorStop(0,'#1c080c');grad.addColorStop(1,'#080808');x.fillStyle=grad;x.fillRect(0,0,1000,1150);
+  x.strokeStyle='#ff2638';x.lineWidth=5;x.strokeRect(25,25,950,1100);
+  x.textAlign='center';x.fillStyle='#fff';x.font='bold 54px Arial';x.fillText('FREE STYLE SENS',500,105);
+  x.fillStyle='#aaa';x.font='28px Arial';x.fillText(current.device+'  |  '+current.game,500,165);
+  current.vals.forEach(([k,v],i)=>{let col=i%2,row=Math.floor(i/2),xx=90+col*460,yy=250+row*190;x.fillStyle='#171717';x.fillRect(xx,yy,400,140);x.strokeStyle='#444';x.strokeRect(xx,yy,400,140);x.fillStyle='#aaa';x.font='27px Arial';x.fillText(k,xx+200,yy+48);x.fillStyle='#ff3345';x.font='bold 58px Arial';x.fillText(v,xx+200,yy+112)});
+  x.fillStyle='#fff';x.font='30px Arial';x.fillText('HUD  |  Fire button: '+current.fireSize+'%',500,870);
+  x.fillStyle='#aaa';x.font='24px Arial';x.fillText(current.fingers+' fingers  •  RAM '+current.ram+'GB',500,925);
+  x.fillStyle='#ff6672';x.font='bold 28px Arial';x.fillText('Created by PURYA',500,1050);
+  const a=document.createElement('a');a.download='free-style-sens.png';a.href=c.toDataURL('image/png');a.click();showToast(tr('تصویر ذخیره شد.','Image saved.'));
+ });
+ $('langBtn').addEventListener('click',()=>{
+  lang=lang==='fa'?'en':'fa';document.documentElement.lang=lang;document.documentElement.dir=lang==='fa'?'rtl':'ltr';
+  $('langBtn').textContent=lang==='fa'?'English':'فارسی';
+  document.querySelectorAll('[data-fa]').forEach(el=>{const val=el.getAttribute('data-'+lang);if(val!==null)el.textContent=val});
+  document.querySelectorAll('option[data-fa]').forEach(el=>el.textContent=el.getAttribute('data-'+lang));
+  if(current)generate();
+ });
+})();
+</script>
 </body>
 </html>
